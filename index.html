@@ -1,0 +1,682 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Year Under His Grace ✨</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Poppins:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, #243b62 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, #18284a 0%, transparent 50%),
+    linear-gradient(to bottom, #07152d, #030916 75%, #01040b);
+  color: #f7edda;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+#fireworks, #stars {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#stars { z-index: 0; }
+#fireworks { z-index: 0; }
+
+.star {
+  position: absolute;
+  color: #f8d98b;
+  animation: rise linear forwards;
+  opacity: 0;
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 0;
+  }
+  15% { opacity: .9; }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.page {
+  min-height: 100vh;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 15px;
+  position: relative;
+  z-index: 1;
+}
+
+.page.active {
+  display: flex;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  width: 100%;
+  max-width: 490px;
+  padding: 35px 24px;
+  background: linear-gradient(
+    145deg,
+    rgba(22,34,59,.94),
+    rgba(8,15,31,.96)
+  );
+  border: 1px solid rgba(226,190,113,.4);
+  border-radius: 20px;
+  box-shadow:
+    0 0 45px rgba(220,175,91,.12),
+    0 15px 40px rgba(0,0,0,.25);
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.small-title {
+  font-family: 'Cinzel', serif;
+  color: #e8c77d;
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: 'Cinzel', serif;
+  color: #f4d58f;
+  font-size: clamp(27px, 7vw, 39px);
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+h2 {
+  font-family: 'Cinzel', serif;
+  color: #e9c981;
+  font-size: 19px;
+  margin: 25px 0 15px;
+}
+
+p {
+  font-size: 13px;
+  line-height: 2;
+  color: #e2dfd7;
+  margin-bottom: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  background: #111d32;
+  border: 1px solid #c9a75d;
+  border-radius: 10px;
+  color: white;
+  text-align: center;
+  font-family: inherit;
+  outline: none;
+  margin: 20px 0 12px;
+}
+
+input::placeholder {
+  color: #a9a8a3;
+}
+
+button {
+  background: linear-gradient(135deg,#c59b4e,#f0d18a);
+  color: #101729;
+  border: 0;
+  padding: 13px 24px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  margin: 8px;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #d6b56b;
+}
+
+.gold-line {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d8b46b,
+    transparent
+  );
+  margin: 25px 0;
+}
+
+.verse {
+  background: rgba(213,177,105,.08);
+  border: 1px solid rgba(213,177,105,.3);
+  padding: 18px;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.verse strong {
+  font-family: 'Cinzel', serif;
+  color: #edcc82;
+  font-size: 12px;
+}
+
+.verse p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  margin: 12px 0 0;
+  color: #fff5df;
+}
+
+.letter { text-align: left; }
+.letter p { margin-bottom: 18px; }
+
+.ending {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #e9c981;
+  font-size: 16px;
+}
+
+.music {
+  position: fixed;
+  bottom: 12px;
+  right: 10px;
+  z-index: 5;
+}
+
+.music button {
+  font-size: 11px;
+}
+
+@media (max-width: 400px) {
+  .card { padding: 28px 18px; }
+  .small-title { letter-spacing: 2px; }
+  p { font-size: 12px; }
+}
+</style>
+</head>
+
+<body>
+  
+
+<canvas id="fireworks"></canvas>
+<div id="stars"></div>
+
+<!-- YOUR BACKGROUND MUSIC -->
+<audio id="music" loop preload="auto">
+    <source src="pianonewyear.mp3" type="audio/mpeg">
+</audio>
+
+<!-- FIRST PAGE -->
+<section class="page active" id="first">
+<div class="card">
+
+  <div class="small-title">
+    ✦ A NEW CHAPTER BEGINS ✦
+  </div>
+
+  <h1>Welcome to a New Year</h1>
+
+  <p>
+    Another year has come, another opportunity
+    to grow, and another reason to give thanks
+    to the One who holds our future.
+  </p>
+
+  <div class="gold-line"></div>
+
+  <h2>Before You Continue...</h2>
+
+  <p>
+    This little greeting is made especially for you.
+    Enter your name to receive your New Year message.
+  </p>
+
+  <input
+    id="visitorName"
+    type="text"
+    maxlength="35"
+    placeholder="Your name here..."
+    autocomplete="given-name"
+  >
+
+  <button onclick="openGreeting()">
+    Discover Your Message ✨
+  </button>
+
+  <div class="gold-line"></div>
+
+  <p class="ending">
+    A new year. A faithful God. Endless possibilities.
+  </p>
+
+</div>
+</section>
+
+<!-- SECOND PAGE -->
+<section class="page" id="second">
+<div class="card">
+
+  <div class="small-title">
+    ✦ A MESSAGE OF HOPE AND FAITH ✦
+  </div>
+
+  <h1 id="heading"></h1>
+
+  <p id="opening"></p>
+
+  <div class="gold-line"></div>
+
+  <div class="letter">
+
+    <h2>A New Chapter, A Greater Purpose</h2>
+
+    <p id="message1"></p>
+    <p id="message2"></p>
+    <p id="message3"></p>
+    <p id="message4"></p>
+
+  </div>
+
+  <div class="gold-line"></div>
+
+  <h2>Let God Lead Your Way</h2>
+
+  <p id="faithMessage"></p>
+
+  <div class="verse">
+    <strong>Proverbs 3:5-6 (KJV)</strong>
+    <p>
+      "Trust in the LORD with all thine heart;
+      and lean not unto thine own understanding.
+      In all thy ways acknowledge him,
+      and he shall direct thy paths."
+    </p>
+  </div>
+
+  <div class="verse">
+    <strong>Isaiah 40:31 (KJV)</strong>
+    <p>
+      "But they that wait upon the LORD shall renew
+      their strength; they shall mount up with wings
+      as eagles; they shall run, and not be weary;
+      and they shall walk, and not faint."
+    </p>
+  </div>
+
+  <div class="verse">
+    <strong>Psalm 65:11 (KJV)</strong>
+    <p>
+      "Thou crownest the year with thy goodness;
+      and thy paths drop fatness."
+    </p>
+  </div>
+
+  <div class="gold-line"></div>
+
+  <h2>One Thing to Remember</h2>
+
+  <p id="reminder"></p>
+
+  <div class="gold-line"></div>
+
+  <h1>Happy New Year!</h1>
+
+  <p id="closing"></p>
+
+  <p class="ending" id="signature"></p>
+
+  <div style="font-size:28px;margin-top:20px;">
+    ✨ ✦ ♡ ✦ ✨
+  </div>
+
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    Back to Top ↑
+  </button>
+
+</div>
+</section>
+
+<!-- MUSIC CONTROL -->
+<div class="music">
+  <button id="musicButton" onclick="toggleMusic()">
+    ♫ Play Music
+  </button>
+</div>
+
+<script>
+
+/* PERSONALIZED GREETING */
+
+let visitor = "";
+
+function openGreeting() {
+
+  let entered =
+    document.getElementById("visitorName").value.trim();
+
+  if (!entered) {
+    alert("Please enter your name first. ✨");
+    document.getElementById("visitorName").focus();
+    return;
+  }
+
+  visitor =
+    entered.charAt(0).toUpperCase() +
+    entered.slice(1);
+
+  document.getElementById("heading").textContent =
+    `Happy New Year, ${visitor}!`;
+
+  document.getElementById("opening").textContent =
+    `Dear ${visitor}, as another year unfolds, may your heart be filled with gratitude for the past, faith for the present, and hope for everything God has prepared ahead.`;
+
+  document.getElementById("message1").textContent =
+    `${visitor}, the beginning of a new year reminds us that life is a precious gift from God. Every sunrise is another opportunity to appreciate His goodness, grow in faith, and become a better person.`;
+
+  document.getElementById("message2").textContent =
+    `You may enter this year with dreams you wish to accomplish, prayers you are still waiting to be answered, and questions you cannot yet understand. But ${visitor}, never allow uncertainty to take away your trust in God.`;
+
+  document.getElementById("message3").textContent =
+    `There may be unexpected turns, difficult moments, and days when everything feels overwhelming. Yet ${visitor}, remember that your circumstances do not change God's faithfulness. His grace is sufficient, and His presence is greater than every challenge.`;
+
+  document.getElementById("message4").textContent =
+    `This year, ${visitor}, may you choose prayer over worry, faith over fear, forgiveness over bitterness, and gratitude over complaining. May your life become a reflection of God's love and goodness to the people around you.`;
+
+  document.getElementById("faithMessage").textContent =
+    `${visitor}, do not make success your only goal this year. Make knowing God more deeply your priority. Let Him guide your decisions, shape your character, and teach you to walk according to His will.`;
+
+  document.getElementById("reminder").textContent =
+    `${visitor}, you do not need to have everything figured out. You only need to keep walking with the Lord, trusting His timing, and remaining faithful in every season. Remember, a blessed year is not necessarily a year without problems, but a year lived with God at the center.`;
+
+  document.getElementById("closing").textContent =
+    `May the Lord bless you, ${visitor}, and keep you throughout this year. May He open the right doors, give you strength for every season, and fill your home with peace, love, and joy. May everything you do bring glory to His name.`;
+
+  document.getElementById("signature").textContent =
+    `Stay faithful, stay grateful, and keep God first, ${visitor}. ♡`;
+
+  document.getElementById("first").classList.remove("active");
+  document.getElementById("second").classList.add("active");
+
+  window.scrollTo(0,0);
+
+  // Attempt music playback after visitor interaction
+  const music = document.getElementById("music");
+
+  music.play().then(() => {
+    document.getElementById("musicButton").textContent =
+      "♫ Pause Music";
+  }).catch(() => {
+    document.getElementById("musicButton").textContent =
+      "♫ Play Music";
+  });
+
+}
+
+
+/* MUSIC PLAY / PAUSE */
+
+function toggleMusic() {
+
+  const music = document.getElementById("music");
+  const button = document.getElementById("musicButton");
+
+  if (music.paused) {
+
+    music.play().then(() => {
+      button.textContent = "♫ Pause Music";
+    }).catch(() => {
+      button.textContent = "♫ Play Music";
+    });
+
+  } else {
+
+    music.pause();
+    button.textContent = "♫ Play Music";
+
+  }
+
+}
+
+
+/* FLOATING GOLDEN STARS */
+
+function createStar() {
+
+  const star = document.createElement("span");
+
+  star.className = "star";
+
+  const symbols = ["✦","✧","⋆","✨","·"];
+
+  star.textContent =
+    symbols[Math.floor(Math.random()*symbols.length)];
+
+  star.style.left = Math.random()*100 + "vw";
+  star.style.bottom = "-20px";
+  star.style.fontSize =
+    (10 + Math.random()*17) + "px";
+
+  star.style.animationDuration =
+    (5 + Math.random()*7) + "s";
+
+  document.getElementById("stars").appendChild(star);
+
+  setTimeout(() => star.remove(),12000);
+
+}
+
+setInterval(createStar,350);
+
+
+/* GOLDEN FIREWORKS */
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let width, height;
+let particles = [];
+let rockets = [];
+
+function resizeCanvas() {
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  width = window.innerWidth;
+  height = window.innerHeight;
+
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+
+  canvas.style.width = width + "px";
+  canvas.style.height = height + "px";
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+
+class Particle {
+
+  constructor(x, y, color) {
+
+    this.x = x;
+    this.y = y;
+    this.color = color;
+
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 4 + 1;
+
+    this.vx = Math.cos(angle) * speed;
+    this.vy = Math.sin(angle) * speed;
+
+    this.alpha = 1;
+    this.decay = Math.random() * 0.012 + 0.008;
+    this.gravity = 0.035;
+
+  }
+
+  update() {
+
+    this.x += this.vx;
+    this.y += this.vy;
+
+    this.vy += this.gravity;
+
+    this.vx *= 0.985;
+    this.vy *= 0.985;
+
+    this.alpha -= this.decay;
+
+  }
+
+  draw() {
+
+    ctx.globalAlpha = Math.max(0, this.alpha);
+    ctx.fillStyle = this.color;
+
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+  }
+
+}
+
+
+class Rocket {
+
+  constructor() {
+
+    this.x = width * (0.1 + Math.random() * 0.8);
+    this.y = height;
+
+    this.targetY = height * (0.15 + Math.random() * 0.4);
+
+    this.speed = 5 + Math.random() * 3;
+
+    this.color = [
+      "#ffd700",
+      "#ffffff",
+      "#ffcf91",
+      "#d9b5ff",
+      "#ffb6c1"
+    ][Math.floor(Math.random() * 5)];
+
+  }
+
+  update() {
+
+    this.y -= this.speed;
+
+    if (this.y <= this.targetY) {
+      this.explode();
+      return true;
+    }
+
+    return false;
+
+  }
+
+  draw() {
+
+    ctx.fillStyle = this.color;
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = this.color;
+
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.shadowBlur = 0;
+
+  }
+
+  explode() {
+
+    for (let i = 0; i < 65; i++) {
+      particles.push(
+        new Particle(this.x, this.y, this.color)
+      );
+    }
+
+  }
+
+}
+
+
+let lastFirework = 0;
+
+function animateFireworks(time) {
+
+  ctx.clearRect(0, 0, width, height);
+
+  if (time - lastFirework > 1300 + Math.random() * 1000) {
+    rockets.push(new Rocket());
+    lastFirework = time;
+  }
+
+  rockets = rockets.filter(rocket => {
+
+    const exploded = rocket.update();
+
+    if (!exploded) rocket.draw();
+
+    return !exploded;
+
+  });
+
+  particles = particles.filter(particle => {
+
+    particle.update();
+    particle.draw();
+
+    return particle.alpha > 0;
+
+  });
+
+  ctx.globalAlpha = 1;
+
+  requestAnimationFrame(animateFireworks);
+
+}
+
+requestAnimationFrame(animateFireworks);
+
+</script>
+
+</body>
+</html>
